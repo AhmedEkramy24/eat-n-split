@@ -28,6 +28,7 @@ const initialFriends = [
 function App() {
   const [friends, setFriends] = useState(initialFriends);
   const [openForm, setopenForm] = useState(false);
+  const [selectedFriend, setSelectedFriend] = useState(null);
 
   function handleToggle() {
     setopenForm(!openForm);
@@ -36,13 +37,27 @@ function App() {
     <>
       <div className="app">
         <div className="sidebar">
-          <FriendsList friends={friends} />
-          {openForm && <FriendAddForm />}
+          <FriendsList
+            friends={friends}
+            setSelectedFriend={setSelectedFriend}
+            selectedFriend={selectedFriend}
+            setopenForm={setopenForm}
+          />
+
+          {openForm && <FriendAddForm setFriends={setFriends} />}
+
           <Button onClick={handleToggle}>
             {openForm ? "Close" : "Add friend"}
           </Button>
         </div>
-        <FormSplitBill />
+
+        {selectedFriend && (
+          <FormSplitBill
+            selectedFriend={selectedFriend}
+            setFriends={setFriends}
+            setSelectedFriend={setSelectedFriend}
+          />
+        )}
       </div>
     </>
   );
